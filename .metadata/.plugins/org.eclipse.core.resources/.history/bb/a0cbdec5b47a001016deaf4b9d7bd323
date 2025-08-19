@@ -1,0 +1,66 @@
+package com.jeetu.airlineManagement.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "seats")
+public class Seat {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long seatId;
+
+    @ManyToOne
+    @JoinColumn(name = "flight_id")
+    private Flight flight;
+
+    private String seatNumber;
+
+    @ManyToOne
+    @JoinColumn(name = "passenger_id")
+    private Passenger passenger;
+
+    private char checkedIn; // Y/N
+
+	public Long getSeatId() {
+		return seatId;
+	}
+
+	public void setSeatId(Long seatId) {
+		this.seatId = seatId;
+	}
+
+	public Flight getFlight() {
+		return flight;
+	}
+
+	public void setFlight(Flight flight) {
+		this.flight = flight;
+	}
+
+	public String getSeatNumber() {
+		return seatNumber;
+	}
+
+	public void setSeatNumber(String seatNumber) {
+		this.seatNumber = seatNumber;
+	}
+
+	public Passenger getPassenger() {
+		return passenger;
+	}
+
+	public void setPassenger(Passenger passenger) {
+		this.passenger = passenger;
+	}
+
+	public char getCheckedIn() {
+		return checkedIn;
+	}
+
+	public void setCheckedIn(char checkedIn) {
+		this.checkedIn = checkedIn;
+	}
+
+    
+    
+}

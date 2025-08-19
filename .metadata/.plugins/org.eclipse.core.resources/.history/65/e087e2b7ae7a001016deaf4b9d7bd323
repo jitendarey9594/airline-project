@@ -1,0 +1,5 @@
+package com.jeetu.airlineManagement.repository;
+
+public class FlightRepository {
+
+}

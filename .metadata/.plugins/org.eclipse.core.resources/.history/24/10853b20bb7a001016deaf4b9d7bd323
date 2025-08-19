@@ -1,0 +1,31 @@
+@Entity
+@Table(name = "passenger_services")
+@IdClass(PassengerServiceId.class)
+public class PassengerService {
+
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "passenger_id")
+    private Passenger passenger;
+
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "service_id")
+    private FlightService service; // ✅ Renamed from flightService to service
+
+    public Passenger getPassenger() {
+        return passenger;
+    }
+
+    public void setPassenger(Passenger passenger) {
+        this.passenger = passenger;
+    }
+
+    public FlightService getService() {
+        return service;
+    }
+
+    public void setService(FlightService service) {
+        this.service = service;
+    }
+}

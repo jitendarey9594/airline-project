@@ -1,0 +1,5 @@
+package com.jeetu.airlineManagement.controller;
+
+public class SeatController {
+
+}

@@ -1,0 +1,31 @@
+package com.jeetu.airlineManagement.repository;
+
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import com.jeetu.airlineManagement.entity.Seat;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface SeatRepository extends JpaRepository<Seat, Long> {
+
+    // find all seats for a given flight
+    List<Seat> findByFlightId(Long flightId);
+
+    // find only available seats for a given flight
+    @Query("SELECT s FROM Seat s WHERE s.flight.id = :flightId AND s.isBooked = false")
+    List<Seat> findAvailableSeats(Long flightId);
+
+    // check if specific seat is already booked
+    boolean existsByFlightIdAndSeatNumber(Long flightId, String seatNumber);
+    
+ // Find all seats for a flight where checkedIn = false
+    List<Seat> findByFlightIdAndCheckedInFalse(Long flightId);
+    Optional<Seat> findByFlightIdAndSeatNumber(Long flightId, String seatNumber);
+    // Find seat by flight and seat number
+}

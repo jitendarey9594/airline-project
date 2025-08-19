@@ -1,0 +1,29 @@
+import java.io.Serializable;
+import java.util.Objects;
+
+public class PassengerServiceId implements Serializable {
+
+    private Long passengerId;
+    private Long serviceId;
+
+    public PassengerServiceId() {}
+
+    public PassengerServiceId(Long passengerId, Long serviceId) {
+        this.passengerId = passengerId;
+        this.serviceId = serviceId;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof PassengerServiceId)) return false;
+        PassengerServiceId that = (PassengerServiceId) o;
+        return Objects.equals(passengerId, that.passengerId) &&
+               Objects.equals(serviceId, that.serviceId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(passengerId, serviceId);
+    }
+}

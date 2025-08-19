@@ -1,0 +1,5 @@
+package com.jeetu.airlineManagement.entity;
+
+public class Flight {
+
+}

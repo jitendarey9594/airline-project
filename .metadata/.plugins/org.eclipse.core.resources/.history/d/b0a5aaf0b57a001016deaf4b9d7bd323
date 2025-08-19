@@ -1,0 +1,30 @@
+package com.jeetu.airlineManagement.service;
+
+
+import org.springframework.stereotype.Service;
+
+import com.jeetu.airlineManagement.entity.FlightService;
+import com.jeetu.airlineManagement.repository.PassengerServiceRepository;
+import com.jeetu.airlineManagement.repository.ServiceRepository;
+
+import java.util.List;
+
+@Service
+
+public class ServiceService {
+
+    private final PassengerServiceRepository serviceRepository;
+
+    // Constructor injection
+    public ServiceService(PassengerServiceRepository serviceRepository) {
+        this.serviceRepository = serviceRepository;
+    }
+
+    public List<FlightService> getAllServices() {
+        return serviceRepository.findAll(); // ✅ call on instance
+    }
+
+    public FlightService addService(FlightService service) {
+        return serviceRepository.save(service); // ✅ same here
+    }
+}

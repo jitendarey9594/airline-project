@@ -1,0 +1,18 @@
+package com.jeetu.airlineManagement.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.jeetu.airlineManagement.entity.PassengerService;
+
+import java.util.List;
+
+@Repository
+public interface PassengerServiceRepository extends JpaRepository<PassengerService, Long> {
+
+    // find all services taken by a passenger
+    List<PassengerService> findByPassengerId(Long passengerId);
+
+    // check if passenger has availed a specific service
+    boolean existsByPassengerIdAndServiceId(Long passengerId, Long serviceId);
+}

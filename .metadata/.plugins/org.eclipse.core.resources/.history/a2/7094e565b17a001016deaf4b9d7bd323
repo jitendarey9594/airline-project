@@ -1,0 +1,24 @@
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import com.jeetu.airlineManagement.entity.Flight;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Repository
+public interface FlightRepository extends JpaRepository<Flight, Long> {
+
+    // Find flights by source and destination
+    List<Flight> findBySourceAndDestination(String source, String destination);
+
+    // Find flights by source, destination, and date
+    List<Flight> findBySourceAndDestinationAndDepartureDate(
+            String source, String destination, LocalDate departureDate);
+
+    // Find all available flights
+    @Query("SELECT f FROM Flight f WHERE f.availableSeats > 0")
+    List<Flight> findAvailableFlights();
+}

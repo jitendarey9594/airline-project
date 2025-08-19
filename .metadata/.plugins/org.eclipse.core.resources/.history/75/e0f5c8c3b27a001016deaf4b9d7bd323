@@ -1,0 +1,5 @@
+package com.jeetu.airlineManagement.security;
+
+public class SecurityConfig {
+
+}

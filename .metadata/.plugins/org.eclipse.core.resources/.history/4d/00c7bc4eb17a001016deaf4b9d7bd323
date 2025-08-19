@@ -1,0 +1,31 @@
+package com.jeetu.airlineManagement.repository;
+
+import com.jeetu.airlineManagement.entity.Flight;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public interface FlightRepository extends JpaRepository<Flight, Long> {
+
+    // flights departing after a given moment (for “upcoming”)
+    List<Flight> findByDepartureTimeAfterOrderByDepartureTimeAsc(LocalDateTime from);
+
+    // flights within a window (e.g., today 00:00–23:59)
+    List<Flight> findByDepartureTimeBetweenOrderByDepartureTimeAsc(LocalDateTime from, LocalDateTime to);
+
+    // convenience: today’s flights by date (computed in service)
+    // custom example: by route contains (optional)
+    List<Flight> findByRouteContainingIgnoreCaseOrderByDepartureTimeAsc(String routePart);
+
+    // (optional) a query to get “currently active” flights (departed but not yet arrived)
+    @Query("""
+        SELECT f FROM Flight f
+        WHERE f.departureTime <= :now AND f.arrivalTime >= :now
+        ORDER BY f.departureTime ASC
+    """)
+    List<Flight> findActiveAt(LocalDateTime now);
+}
